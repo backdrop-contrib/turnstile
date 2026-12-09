@@ -115,7 +115,7 @@ function turnstile_captcha($op, $captcha_type = '') {
 function turnstile_captcha_validation($solution, $response, $element, $form_state) {
   // Skip validation during AJAX form rebuilds — the token is single-use
   // and will be validated on the actual submission.
-  if (!empty($form_state['rebuild_info'])) {
+  if (!empty($form_state['rebuild'])) {
     return TRUE;
   }
 
